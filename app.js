@@ -1,20 +1,27 @@
-// Dữ liệu mô phỏng (lưu trực tiếp vào localStorage để F5 không bị mất)
+// Dữ liệu mô phỏng 12 mẫu quần áo (lưu vào localStorage để F5 không bị mất)
 const defaultProducts = [
-    { id: 1, name: "Áo thun basic cotton", category: "Áo", price: 180000, size: "M", color: "Đen", stock: 10, reserved: 0, image: "https://picsum.photos/seed/ao1/400/300" },
-    { id: 2, name: "Áo sơ mi oxford", category: "Áo", price: 290000, size: "L", color: "Trắng", stock: 6, reserved: 0, image: "https://picsum.photos/seed/ao2/400/300" },
-    { id: 3, name: "Quần jeans ống đứng", category: "Quần", price: 350000, size: "30", color: "Xanh nhạt", stock: 5, reserved: 0, image: "https://picsum.photos/seed/quan1/400/300" },
-    { id: 4, name: "Quần tây công sở", category: "Quần", price: 320000, size: "29", color: "Đen", stock: 4, reserved: 0, image: "https://picsum.photos/seed/quan2/400/300" },
-    { id: 5, name: "Váy chữ A dáng dài", category: "Váy", price: 310000, size: "S", color: "Be", stock: 7, reserved: 0, image: "https://picsum.photos/seed/vay1/400/300" }
+    { id: 1, name: "Áo thun basic cotton", category: "Áo", price: 180000, size: "M", color: "Đen", stock: 12, reserved: 0, image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop" },
+    { id: 2, name: "Áo sơ mi oxford", category: "Áo", price: 290000, size: "L", color: "Trắng", stock: 8, reserved: 0, image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop" },
+    { id: 3, name: "Áo hoodie nỉ bông", category: "Áo", price: 380000, size: "L", color: "Xám", stock: 7, reserved: 0, image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=300&fit=crop" },
+    { id: 4, name: "Áo khoác denim unisex", category: "Áo", price: 450000, size: "M", color: "Xanh đậm", stock: 5, reserved: 0, image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=400&h=300&fit=crop" },
+    { id: 5, name: "Quần jeans ống đứng", category: "Quần", price: 350000, size: "30", color: "Xanh nhạt", stock: 9, reserved: 0, image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=300&fit=crop" },
+    { id: 6, name: "Quần tây công sở", category: "Quần", price: 320000, size: "29", color: "Đen", stock: 6, reserved: 0, image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=400&h=300&fit=crop" },
+    { id: 7, name: "Quần short kaki năng động", category: "Quần", price: 210000, size: "M", color: "Be", stock: 10, reserved: 0, image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&h=300&fit=crop" },
+    { id: 8, name: "Quần jogger thể thao", category: "Quần", price: 260000, size: "L", color: "Xám đậm", stock: 8, reserved: 0, image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400&h=300&fit=crop" },
+    { id: 9, name: "Váy chữ A dáng dài", category: "Váy", price: 310000, size: "S", color: "Be", stock: 7, reserved: 0, image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=300&fit=crop" },
+    { id: 10, name: "Váy hoa nhí vintage", category: "Váy", price: 340000, size: "M", color: "Trắng kem", stock: 6, reserved: 0, image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=400&h=300&fit=crop" },
+    { id: 11, name: "Chân váy xếp ly ngắn", category: "Váy", price: 230000, size: "S", color: "Đen", stock: 11, reserved: 0, image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=400&h=300&fit=crop" },
+    { id: 12, name: "Đầm công sở thanh lịch", category: "Váy", price: 420000, size: "M", color: "Xanh navy", stock: 5, reserved: 0, image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400&h=300&fit=crop" }
 ];
 
-let products = JSON.parse(localStorage.getItem("fs_products_v2")) || defaultProducts;
-let orders = JSON.parse(localStorage.getItem("fs_orders_v2")) || [];
-let cart = JSON.parse(localStorage.getItem("fs_cart_v2")) || [];
+let products = JSON.parse(localStorage.getItem("fs_products_v3")) || defaultProducts;
+let orders = JSON.parse(localStorage.getItem("fs_orders_v3")) || [];
+let cart = JSON.parse(localStorage.getItem("fs_cart_v3")) || [];
 
 function saveState() {
-    localStorage.setItem("fs_products_v2", JSON.stringify(products));
-    localStorage.setItem("fs_orders_v2", JSON.stringify(orders));
-    localStorage.setItem("fs_cart_v2", JSON.stringify(cart));
+    localStorage.setItem("fs_products_v3", JSON.stringify(products));
+    localStorage.setItem("fs_orders_v3", JSON.stringify(orders));
+    localStorage.setItem("fs_cart_v3", JSON.stringify(cart));
 }
 
 function formatVND(num) {
@@ -47,6 +54,9 @@ function renderProducts() {
         return matchName && matchCat;
     });
 
+    const countEl = document.getElementById("product-total-count");
+    if (countEl) countEl.textContent = filtered.length;
+
     if (filtered.length === 0) {
         container.innerHTML = "<p>Không tìm thấy sản phẩm phù hợp.</p>";
         return;
@@ -58,7 +68,7 @@ function renderProducts() {
         return `
             <div class="card">
                 <div>
-                    <img src="${imgSrc}" alt="${p.name}" class="card-img">
+                    <img src="${imgSrc}" alt="${p.name}" class="card-img" loading="lazy">
                     <span class="card-badge">${p.category}</span>
                     <h3>${p.name}</h3>
                     <p class="meta">Size: <strong>${p.size}</strong> | Màu: <strong>${p.color}</strong></p>

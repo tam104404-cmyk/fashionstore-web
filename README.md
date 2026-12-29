@@ -1,11 +1,14 @@
-# FashionStore - Web bán quần áo (Bản có hình ảnh)
+# FashionStore - Web bán quần áo (Bản v3 - 12 mẫu quần áo)
 
 Demo học phần **Đồ án tích hợp hệ thống** (Trường Đại học Hàng hải Việt Nam).
 
-## Điểm mới ở bản v2
-- Đã gắn sẵn **hình ảnh sản phẩm** cho 5 mẫu mặc định.
-- Trong mục **Chủ cửa hàng (Admin)** có thêm ô nhập **link ảnh hoặc tên file ảnh** khi thêm sản phẩm mới.
+## Điểm mới ở bản v3
+- Mở rộng lên **12 mẫu quần áo** chia đều 3 danh mục (**4 Áo, 4 Quần, 4 Váy**).
+- Thay toàn bộ ảnh phong cảnh cũ bằng **ảnh quần áo đúng từng loại sản phẩm**.
+- Hiển thị tổng số mẫu sản phẩm đang lọc ở tiêu đề danh sách.
+- Đổi khóa lưu `localStorage` sang `v3` để trình duyệt cập nhật ngay dữ liệu mới.
 
-## Cách chạy
-- Giải nén file zip và mở file `index.html` trực tiếp bằng trình duyệt (Chrome, Edge,...).
-- Upload 4 file (`index.html`, `style.css`, `app.js`, `README.md`) lên GitHub qua nút **Add file → Upload files**.
+## Cách cập nhật lên GitHub
+1. Giải nén file zip.
+2. Vào repo GitHub của bạn → **Add file → Upload files** → kéo **4 file rời** (`index.html`, `style.css`, `app.js`, `README.md`) lên để ghi đè bản cũ → **Commit changes**.
+3. Chờ 1 phút rồi mở lại trang GitHub Pages và nhấn **`Ctrl + Shift + R`**.
