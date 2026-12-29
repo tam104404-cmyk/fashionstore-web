@@ -1,20 +1,20 @@
 // Dữ liệu mô phỏng (lưu trực tiếp vào localStorage để F5 không bị mất)
 const defaultProducts = [
-    { id: 1, name: "Áo thun basic cotton", category: "Áo", price: 180000, size: "M", color: "Đen", stock: 10, reserved: 0 },
-    { id: 2, name: "Áo sơ mi oxford", category: "Áo", price: 290000, size: "L", color: "Trắng", stock: 6, reserved: 0 },
-    { id: 3, name: "Quần jeans ống đứng", category: "Quần", price: 350000, size: "30", color: "Xanh nhạt", stock: 5, reserved: 0 },
-    { id: 4, name: "Quần tây công sở", category: "Quần", price: 320000, size: "29", color: "Đen", stock: 4, reserved: 0 },
-    { id: 5, name: "Váy chữ A dáng dài", category: "Váy", price: 310000, size: "S", color: "Be", stock: 7, reserved: 0 }
+    { id: 1, name: "Áo thun basic cotton", category: "Áo", price: 180000, size: "M", color: "Đen", stock: 10, reserved: 0, image: "https://picsum.photos/seed/ao1/400/300" },
+    { id: 2, name: "Áo sơ mi oxford", category: "Áo", price: 290000, size: "L", color: "Trắng", stock: 6, reserved: 0, image: "https://picsum.photos/seed/ao2/400/300" },
+    { id: 3, name: "Quần jeans ống đứng", category: "Quần", price: 350000, size: "30", color: "Xanh nhạt", stock: 5, reserved: 0, image: "https://picsum.photos/seed/quan1/400/300" },
+    { id: 4, name: "Quần tây công sở", category: "Quần", price: 320000, size: "29", color: "Đen", stock: 4, reserved: 0, image: "https://picsum.photos/seed/quan2/400/300" },
+    { id: 5, name: "Váy chữ A dáng dài", category: "Váy", price: 310000, size: "S", color: "Be", stock: 7, reserved: 0, image: "https://picsum.photos/seed/vay1/400/300" }
 ];
 
-let products = JSON.parse(localStorage.getItem("fs_products")) || defaultProducts;
-let orders = JSON.parse(localStorage.getItem("fs_orders")) || [];
-let cart = JSON.parse(localStorage.getItem("fs_cart")) || [];
+let products = JSON.parse(localStorage.getItem("fs_products_v2")) || defaultProducts;
+let orders = JSON.parse(localStorage.getItem("fs_orders_v2")) || [];
+let cart = JSON.parse(localStorage.getItem("fs_cart_v2")) || [];
 
 function saveState() {
-    localStorage.setItem("fs_products", JSON.stringify(products));
-    localStorage.setItem("fs_orders", JSON.stringify(orders));
-    localStorage.setItem("fs_cart", JSON.stringify(cart));
+    localStorage.setItem("fs_products_v2", JSON.stringify(products));
+    localStorage.setItem("fs_orders_v2", JSON.stringify(orders));
+    localStorage.setItem("fs_cart_v2", JSON.stringify(cart));
 }
 
 function formatVND(num) {
@@ -54,9 +54,11 @@ function renderProducts() {
 
     container.innerHTML = filtered.map(p => {
         const available = p.stock - p.reserved;
+        const imgSrc = p.image || "https://via.placeholder.com/400x300?text=No+Image";
         return `
             <div class="card">
                 <div>
+                    <img src="${imgSrc}" alt="${p.name}" class="card-img">
                     <span class="card-badge">${p.category}</span>
                     <h3>${p.name}</h3>
                     <p class="meta">Size: <strong>${p.size}</strong> | Màu: <strong>${p.color}</strong></p>
@@ -445,6 +447,7 @@ function renderAdmin() {
 
 function addProduct(e) {
     e.preventDefault();
+    const imgInput = document.getElementById("new-image").value.trim();
     const newProd = {
         id: Date.now(),
         name: document.getElementById("new-name").value.trim(),
@@ -453,7 +456,8 @@ function addProduct(e) {
         size: document.getElementById("new-size").value.trim(),
         color: document.getElementById("new-color").value.trim(),
         stock: Number(document.getElementById("new-stock").value),
-        reserved: 0
+        reserved: 0,
+        image: imgInput || "https://via.placeholder.com/400x300?text=No+Image"
     };
     products.push(newProd);
     saveState();
